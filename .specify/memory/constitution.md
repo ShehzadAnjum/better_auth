@@ -1,55 +1,64 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Better Auth Module Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Test-First Development (NON-NEGOTIABLE)
+TDD mandatory: Tests written → User approved → Tests fail → Then implement. Red-Green-Refactor cycle strictly enforced. Every feature must have testable acceptance criteria before implementation begins.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Small, Measurable, Testable Steps
+Every step must be independently testable and verified before moving to the next. Next steps must not impact previous step functionalities. Each increment should deliver value independently.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Package-Style Architecture
+The authentication module must be built package-style inside the app, making it easy to extract into a standalone package later. Clear separation of concerns: core (pure auth logic), config (settings), adapters (DB), http (Next.js handlers), ui (React components).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Documentation-Driven
+Follow Better-Auth's latest official documentation. Use reusable intelligence (Context7) to fetch examples, validate configuration, and check edge cases. Never assume - always verify against authoritative sources.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Type Safety & Production Ready
+All code must be type-safe with TypeScript. Clear error handling. No commented-out "TODO core logic" blocks. Code must be production-ready, not a demo.
 
-### [PRINCIPLE_6_NAME]
+### VI. Security First
+Never hardcode secrets. All sensitive values must come from environment variables. Follow Better-Auth's security recommendations. Design schema and flows to support future features (email verification, password reset) without breaking changes.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+### Technology Stack
+- Next.js App Router (TypeScript only, no JS files)
+- Tailwind CSS + shadcn/ui for UI
+- Neon Postgres as backing database
+- Better-Auth for authentication framework
+- JWT sessions
+- Google OAuth provider
+- Deploy target: Vercel
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Design System
+- Dark theme by default
+- Primary color: #0F4D92 (deep tech blue)
+- Accent color: #22D3EE (cyan/futuristic highlight)
+- Advanced, futuristic UI while remaining clean and minimal
+- Responsive (mobile and desktop)
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Spec-Driven Development Flow
+1. **Constitution** → Defines principles and constraints
+2. **Spec** → User stories, requirements, acceptance criteria
+3. **Plan** → Technical design, research, data models, contracts
+4. **Tasks** → Testable, prioritized tasks organized by user story
+5. **Implementation** → Red-Green-Refactor cycle
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Testing Strategy
+- Manual testing for all main flows (sign-up, login, Google login, logout, protected routes)
+- Jest + Testing Library for core auth helper functions and critical server-side logic
+- Code structured for future E2E testing (Playwright/Cypress)
+
+### Code Review Requirements
+- All PRs must verify constitution compliance
+- Complexity must be justified
+- Tests must pass before merge
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Constitution supersedes all other practices. Amendments require documentation, approval, and migration plan. All development must follow the speckit journey/flow from constitution through implementation.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-01-27 | **Last Amended**: 2025-01-27
